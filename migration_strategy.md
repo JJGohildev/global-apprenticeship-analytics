@@ -5,7 +5,7 @@
 1. Extract stable old/new snapshots and preserve source files.
 2. Build one-to-one ID crosswalk (assert uniqueness on both sides).
 3. Join the new export to legacy via the crosswalk; compare site, program, start date, end date and status.
-4. Flag unmatched new IDs, field mismatch, and missing linked new records.
+4. Flag unmapped new IDs, field mismatches, and unmatched legacy records. Separate an absent crosswalk entry from a mapping whose target is absent; the pilot has two legacy IDs without crosswalk entries.
 5. Independently reconcile each side:
    - Legacy: 87 matched + 1 field mismatch + 2 without a linked new record = 90.
    - New: 87 matched + 1 field mismatch + 2 unmapped = 90.

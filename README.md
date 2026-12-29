@@ -1,45 +1,31 @@
-# Global Apprenticeship Analytics & Digital Reporting System
+# Global Apprenticeship Analytics — Completion Assurance
 
-Independent candidate portfolio pilot for apprenticeship development and digital processes in a global manufacturing environment. **All data is synthetic; this project is not commissioned by or affiliated with Schaeffler.**
+**A decision-support pilot for global Apprenticeship Development.** Independent interview case for the Schaeffler internship in Digital Processes & Data Science. All records are synthetic; this is not an official corporate report.
 
-## Interview edition — three-page Power BI report
+## Business problem
 
-**[Download the compact interview project](global-apprenticeship-analytics-interview.zip)** (134 source files, including native PBIP, SQL, SQLite, Python, data, tests and documentation).
+An HR system can mark an apprenticeship as complete while the training system has missing or incomplete required-module records. How can a global team locate discrepancies, identify the cause and assign follow-up before relying on completion statistics?
 
-1. Extract the complete ZIP into a **new folder**.
-2. Open `powerbi/Apprenticeship_Analytics.pbip` in Windows Power BI Desktop.
-3. Refresh using the default Embedded mode; no SQL Server instance is needed.
-4. Follow the [8–12 minute walkthrough](INTERVIEW_DEMO.md).
+The pilot uses four fictional country cohorts and four fictional training programs, with 24 observed months of attendance (July 2024–June 2026) and a fixed HR/training snapshot on 30 June 2026.
 
-The new edition reduces the report to three pages while preserving the original validated dataset, model, 13 tables, 17 relationships and DAX measures. The [full seven-page V3 archive](global-apprenticeship-analytics-v3.zip) remains available as technical backup.
+| Key finding | Proposed action |
+|---|---|
+| 103 HR-reported completions; 71 supported by all four required module records; **32 review cases (31.1%)** | Verify exceptions with HR and training coordinators. |
+| USA: 11 of 26 HR completions require review (42.3%) | Prioritize the highest review volume and share in this synthetic dataset. |
+| 178 active outstanding due-module records | Follow up on training workload by module. |
+| 370 submitted rows; 360 accepted, four duplicates, six quarantined | Correct source issues while retaining an audit trail. |
+| USA migration: 90 old and 90 new records; 87 exact matches; five exception audit rows | Resolve mapping and field discrepancies before considering cutover. |
 
-**Reporting window:** 1 July 2024–30 June 2026 (24 observed months); status snapshot as of 30 June 2026.
+## Final project
 
-| Report page | Business question | Synthetic results |
-|---|---|---|
-| Global Overview | How is global training progressing? | 360 enrollments; 233 active; 82.8% module completion; 92.7% weighted attendance |
-| Training & Learning | Where should teams follow up? | 178 active outstanding due modules; 103 HR completed; 71 module-confirmed; 32 review cases; rating 4.0/5 and response coverage 68.9% |
-| Data Quality & HR Migration | Can we rely on the source data and migration? | 370 submitted, 360 accepted, four duplicates, six quarantined; USA: 90 legacy, 90 new, 87 exact matches; five exception audit rows |
+**[Download the final Power BI project and complete source files](global-apprenticeship-analytics.zip)**
 
-## Architecture
+1. Download the ZIP, extract into a new folder.
+2. Open `powerbi/Apprenticeship_Analytics.pbip` and refresh in Embedded mode.
+3. Explore **Completion Assurance**, **Training Follow-up**, and **Data Readiness**.
 
-Four local HR and training exports → Python standardization and validation → normalized relational database → shared reporting dimensions → DAX KPI measures and interactive Power BI reporting.
+Native report, semantic model, relational database and ERDs, synthetic datasets, reproducible Python/SQL, automated tests, interactive offline preview and 10-minute interview guide are all in the one archive. No SQL Server is needed for the default embedded demo.
 
-![Reporting model](reporting_model.png)
+**Technical approach:** country exports → validation and quarantine → normalized database → shared reporting dimensions → DAX and Power BI. 13 semantic-model tables, 17 relationships. Nineteen automated checks passed. The updated Desktop visual layout and refresh still require final manual verification. No actual Schaeffler records, live HR system connection, automatic status changes or measured real-world results.
 
-![Relational model](relational_model.png)
-
-Country/program filters apply to the two business pages. The final page uses fixed global intake and USA-only migration scopes. Exceptions remain available for investigation instead of being silently deleted or corrected. The date range and snapshot are explicitly displayed; the single status snapshot is not presented as a historical headcount series.
-
-## Documentation and verification
-
-- [Interview walkthrough](INTERVIEW_DEMO.md)
-- [Case study, full V3](case_study.md)
-- [KPI definitions, full V3](KPI_definitions.md)
-- [HR migration strategy](migration_strategy.md)
-- [V3 historical Desktop verification](DESKTOP_VERIFICATION.md)
-- [V3 historical release notes](POWER_BI_V3.md)
-
-**18 automated checks passed for the compact edition.** The previous V3 report opened in Power BI Desktop; its Global Overview and Training Integrity headline values and Germany filter were verified from user-provided screenshots. The new three-page native layout requires fresh Windows Desktop testing. The included SQLite pipeline was executed; SQL Server deployment scripts are not verified on a live instance. No real employee data or claimed corporate business impact.
-
-Python · SQL Server (deployment scripts) · SQLite · Power Query · Power BI · DAX · Git/GitHub
+Only the latest edition is maintained on the main branch; older releases remain recoverable in Git history.

@@ -1,31 +1,37 @@
-# Global Apprenticeship Analytics — Completion Assurance
+# Apprenticeship completion check
 
-**A decision-support pilot for global Apprenticeship Development.** Independent interview case for the Schaeffler internship in Digital Processes & Data Science. All records are synthetic; this is not an official corporate report.
+**Which apprentices has HR marked complete without a dated record for every required module?**
 
-## Business problem
+In this independent Schaeffler case study, HR reports **103** completions. Training records support **71**. The other **32 people (31.1%)** need a check before the team uses the completion figures. All data is synthetic.
 
-An HR system can mark an apprenticeship as complete while the training system has missing or incomplete required-module records. How can a global team locate discrepancies, identify the cause and assign follow-up before relying on completion statistics?
+[Download the Power BI project](global-apprenticeship-analytics.zip)
 
-The pilot uses four fictional country cohorts and four fictional training programs, with 24 observed months of attendance (July 2024–June 2026) and a fixed HR/training snapshot on 30 June 2026.
+Extract the entire ZIP into a new folder. Open `Apprenticeship/Apprenticeship_Analytics.pbip` in Power BI Desktop and select **Home → Refresh**. Keep the report and semantic model folders beside the project file. The sample is embedded, so the report works offline.
 
-| Key finding | Proposed action |
-|---|---|
-| 103 HR-reported completions; 71 supported by all four required module records; **32 review cases (31.1%)** | Verify exceptions with HR and training coordinators. |
-| USA: 11 of 26 HR completions require review (42.3%) | Prioritize the highest review volume and share in this synthetic dataset. |
-| 178 active outstanding due-module records | Follow up on training workload by module. |
-| 370 submitted rows; 360 accepted, four duplicates, six quarantined | Correct source issues while retaining an audit trail. |
-| USA migration: 90 old and 90 new records; 87 exact matches; five exception audit rows | Resolve mapping and field discrepancies before considering cutover. |
+## Two views, one decision
 
-## Final project
+| View | What it shows |
+| --- | --- |
+| **Overview** | HR completions and the subset needing review, by quarter and country. Country and program filters carry across both pages. |
+| **Case review** | People by reason, gaps by module and a list of the records to check with HR or a trainer. |
 
-**[Download the final Power BI project and complete source files](global-apprenticeship-analytics.zip)**
+The pilot covers HR end dates from January 2025 to June 2026 in China, Germany, India and the USA. The snapshot is dated 30 June 2026. Each quarter groups people by their HR end date. In April–June 2026, 11 of 21 completions needed review. The data cannot tell us when these gaps were resolved.
 
-1. Download the ZIP, extract into a new folder.
-2. Open `powerbi/Apprenticeship_Analytics.pbip` and refresh in Embedded mode.
-3. Explore **Completion Assurance**, **Training Follow-up**, and **Data Readiness**.
+## One case to try
 
-Native report, semantic model, relational database and ERDs, synthetic datasets, reproducible Python/SQL, automated tests, interactive offline preview and 10-minute interview guide are all in the one archive. No SQL Server is needed for the default embedded demo.
+Select **Germany** and **Electronics**, then open **Case review**. Two people have three module gaps. Look at **DE-029**.
 
-**Technical approach:** country exports → validation and quarantine → normalized database → shared reporting dimensions → DAX and Power BI. 13 semantic-model tables, 17 relationships. Nineteen automated checks passed. The updated Desktop visual layout and refresh still require final manual verification. No actual Schaeffler records, live HR system connection, automatic status changes or measured real-world results.
+| Module | What happened | Who follows up |
+| --- | --- | --- |
+| Practical skills | A record exists, but its completion date is blank. | The trainer checks the attendance or assessment log for evidence. |
+| Digital skills | HR closed the apprenticeship on 2 May 2025. The module was scheduled for 22 May, and the sample contains no record. | HR and the trainer check the schedule and any approved exemption. |
 
-Only the latest edition is maintained on the main branch; older releases remain recoverable in Git history.
+A gap triggers a review. The report leaves the HR status unchanged. In a live pilot, a site coordinator would assign each case to an owner, record the evidence and track the time to resolution. A check before HR closure could prevent the same issue recurring.
+
+## How the check works
+
+The four-module rule belongs to this pilot. Each required module must have a completion date on or before the HR end date. The sample schedule spaces modules 45 days apart and stops generating records at HR closure. All six absent rows concern a module scheduled after closure.
+
+The SQL pairs 103 people with four requirements and compares those 412 expected records with 406 training rows. It finds **375 dated records, 31 blank dates and 6 absent rows**. Five people have two gaps each, so **37 gaps affect 32 people**. Counting those rows as people would inflate the review rate.
+
+Power BI links one row per person in `Completions` to the corresponding module gaps in `Findings`. The two source CSVs, SQLite query and verification script are in `source/`. To reproduce the check from the extracted `Apprenticeship` folder, run `python source/check.py` with Python 3.9 or later. It compares every SQL result row with the embedded snapshot. Power BI refresh reloads that snapshot.

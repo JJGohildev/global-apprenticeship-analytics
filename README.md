@@ -1,32 +1,31 @@
-# Apprenticeship completion check
+# Foundation stage | Training record review
 
-**Does the training record support each HR completion, and can trainers catch missing dates earlier?**
+**Independent case study | Synthetic data | 30 June 2026**
 
-This independent Schaeffler case study uses synthetic data from China, Germany, India and the USA. The pilot assumes four required modules for each apprentice. A missing date prompts a check. It cannot establish that an apprentice missed training.
+Can trainers catch missing evidence before HR closes a Foundation stage record? Four required modules represent only the first part of training. This pilot uses simulated records from four countries. It describes no actual Schaeffler results or procedures.
 
-[Download the Power BI project](global-apprenticeship-analytics.zip)
+[Download the complete Power BI project](global-apprenticeship-analytics.zip)
 
-Extract the **entire ZIP into a new folder**. Open `Apprenticeship/Apprenticeship_Analytics.pbip` in Power BI Desktop and select **Home → Refresh**. Keep the report and semantic model folders beside the project file. Refresh loads the embedded snapshot without a database connection. Use the tabs at the bottom to switch pages. Both pages share the Country and Program filters.
+## Open the report
 
-## Two checks for the same problem
+Extract the entire ZIP into a fresh folder. Open **Apprenticeship/Apprenticeship_Analytics.pbip**. In Power BI Desktop use **Home → Transform data → Edit parameters** and set **ReportingFolder** to the full path of the extracted **Apprenticeship/reporting** folder, without quotes or a trailing slash. Apply changes and refresh. The default assumes extraction into `C:\Foundation`. The five CSVs are ready to use. No SQL Server installation is needed.
 
-| Report page | Who is included | Result | Suggested action |
-| --- | --- | --- | --- |
-| **Completion check** | 103 apprentices marked complete by HR from Jan 2025 to Jun 2026 | 71 have all four dates recorded by the HR end date. 32 need review. | HR and trainers verify missing entries, dates and any exemptions before changing a status. |
-| **Early follow-up** | 233 apprentices still active on 30 Jun 2026 | 96 have dates for every module due so far. 137 need follow-up. | Trainers check the people with the most missing dates first, starting with the oldest due module for each person. |
+## Two decisions
 
-The groups are separate. Each list has one row per apprentice. The 24 withdrawn enrollments in the original sample fall outside both checks.
+| Page | Synthetic result | Suggested action |
+|---|---|---|
+| Completion check | HR marked 103 complete. Dated records support 71. Review 32 (31.1%). | Verify missing dates with trainers. Ask HR to check schedules where the end date precedes a planned module. |
+| Overdue training records | Of 233 active people, 96 have dates for every due module. Follow up with 137 (58.8%), including 106 over 180 days. | Start with the oldest outstanding evidence and review weekly with site trainers. |
 
-## Try Germany and Electronics
+## Model and measures
 
-1. On **Completion check**, select **Germany** and **Electronics**. Of nine HR completions, two need review. For **DE-029**, Practical skills has a blank completion date. HR recorded an end date of 2 May 2025, but Digital skills was scheduled for 22 May and has no record. Check the log and schedule with the local team.
-2. Keep the filters and open **Early follow-up**. Twelve of 15 active apprentices have at least one missing date. **DE-001** has three. Check Safety & quality first because it was due earliest. The same row shows the two other modules.
-3. Clear both filters. Across the four countries, 101 active apprentices have one missing date, 31 have two and five have three. The second chart assigns each person to their earliest unconfirmed module so nobody appears twice.
+SQLite stores seven normalized tables. A site determines country. Each program requires four modules planned 45, 90, 135 and 180 days after the start. A left join keeps requirements even when records are absent. See **Foundation.svg** or **Foundation.mmd** inside the project.
 
-The proposed next step is a weekly review at one site. Trainers would check the evidence and HR would confirm exceptions before sign-off. To assess the pilot, track the share of new HR completions needing review each month.
+Power BI imports 1,344 apprentice–module pairs and four dimensions for apprentice, site, program and module. Single-direction filters flow into the fact table. Country and program filters apply across both pages.
 
-## How to verify the result
+* **Review rate** counts distinct HR completions with any missing, undated or late evidence divided by all HR completions in scope.
+* **Overdue rate** divides active people with at least one unresolved due record by active people. **Average days overdue** uses each affected person's earliest unresolved planned date once.
+* **Confirmed modules** divides confirmed pairs by required pairs excluding future active modules. **Missing dates by module** counts existing undated records in scope. One person can have several.
+* A gap prompts verification. It cannot establish missed training. The snapshot excludes withdrawals, has no live HR connection and cannot measure the effect of reminders.
 
-SQL pairs each apprentice ID with the four expected modules and checks the training records. The synthetic schedule spaces modules 45 days apart and stops creating training records at HR closure. For active apprentices the query excludes modules due after 30 June 2026. A dated record confirms documentation only.
-
-Power BI links one roster to two review lists by apprentice ID. The source CSVs, SQLite query and check script are in `Apprenticeship/source/`. To compare every row of the embedded snapshot with the SQL result, run `python source/check.py` from the extracted `Apprenticeship` folder with Python 3.9 or later. This check is optional.
+Run `python source/check.py` from the extracted Apprenticeship folder with Python 3.10+ to rebuild SQLite and the CSV exports from the fixed source files. Refresh reads these exports. The script stops on unexpected snapshot results.

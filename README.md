@@ -4,13 +4,19 @@
 
 Can trainers catch missing evidence before HR closes a Foundation stage record? Four required modules represent only the first part of training. This pilot uses simulated records from four countries. It describes no actual Schaeffler results or procedures.
 
-[Download the portable Power BI project](global-apprenticeship-analytics.zip?raw=1)
+Open Foundation.svg for the database diagram.
+
+[Download the interactive Power BI project](global-apprenticeship-analytics.zip?raw=1)
 
 ## Open the report
 
 Extract the entire ZIP into a new folder. Open `Apprenticeship/Apprenticeship_Analytics.pbip` and choose Home → Refresh. Keep ReportingFolder set to Portable. Each query reads a built-in copy of its verified CSV as of 30 June 2026. No folder setup is needed in this mode.
 
 For optional external CSV refresh, use Home → Transform data → Edit parameters. Set ReportingFolder to the full path of the extracted reporting folder without quotes or a trailing slash. Apply and refresh. To switch back, set it to Portable.
+
+## Compare and investigate
+
+Select two countries directly in Country. The cards combine them. On Overdue training records, the stacked columns separate countries within each age band. Select a module bar to narrow the follow-up count, rate, age chart and list. The base stays all active people in the chosen countries and programs. Each matching person retains their full list of gaps and oldest due date. Click the selected bar again to clear it. Selecting an age segment or a review reason filters the other chart and the list while keeping the summary cards in context.
 
 ## Two decisions
 

@@ -1,6 +1,6 @@
 # Foundation stage | Training record review
 
-**Independent case study | Synthetic data | 30 June 2026**
+**Independent case study **
 
 Can trainers catch missing evidence before HR closes a Foundation stage record? Four required modules represent only the first part of training. This pilot uses simulated records from four countries. It describes no actual Schaeffler results or procedures.
 
